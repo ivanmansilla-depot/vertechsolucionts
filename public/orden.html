@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es" class="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orden de Compra · Evertech Solutions</title>
+  <link rel="icon" href="/assets/images/evertech-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode:'class', theme:{ extend:{
+      colors:{ ink:{ DEFAULT:'#1a3a5c', 700:'#1e4976', 600:'#2a5a80', 500:'#3a6fa0' },
+        gold:{ DEFAULT:'#5ba3d0', deep:'#1a6fa8', soft:'#d0eaf8' }, line:'#b8d9f0', cream:'#eef6fc', danger:'#B4453A' },
+      fontFamily:{ sans:['Inter','system-ui','sans-serif'], display:['"Plus Jakarta Sans"','Inter','sans-serif'], mono:['"JetBrains Mono"','ui-monospace','monospace'] },
+      boxShadow:{ card:'0 1px 2px rgba(26,58,92,.06),0 1px 3px rgba(26,58,92,.10)', pop:'0 12px 32px -8px rgba(26,58,92,.22)' } } } };
+  </script>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body class="font-sans bg-cream text-ink dark:bg-ink dark:text-slate-100 min-h-screen">
+
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-ink text-white flex flex-col px-4 py-5 -translate-x-full lg:translate-x-0 transition-transform">
+    <div class="px-2 mb-8">
+      <div class="pl-1">
+        <div class="font-display font-bold text-xl text-white tracking-wide">EVERTECH</div>
+        <div class="font-sans text-[10px] text-gold tracking-widest">SOLUTIONS</div>
+      </div>
+    </div>
+    <nav class="space-y-1">
+      <a href="/dashboard" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Panel
+      </a>
+      <a href="/orden" class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        Nueva orden
+      </a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-white/10">
+      <button id="logoutBtn" class="nav-item w-full">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
+
+  <div class="lg:pl-64">
+    <header class="sticky top-0 z-20 bg-cream/80 dark:bg-ink-700/80 backdrop-blur border-b border-line dark:border-ink-500/40">
+      <div class="flex items-center gap-3 px-5 py-3.5">
+        <button id="menuBtn" class="lg:hidden act"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg></button>
+        <a href="/dashboard" class="act" title="Volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <h1 id="pageTitle" class="font-display text-lg font-bold">Nueva Orden de Compra</h1>
+        <div class="ml-auto flex gap-2">
+          <button id="pdfBtn" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9 17h6M9 13h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="hidden sm:inline">PDF</span>
+          </button>
+          <button id="saveBtn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11l3 3v13H5zM8 4v5h7M8 20v-6h8v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Guardar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-5 max-w-[1100px] mx-auto space-y-5">
+      <!-- Emisor (fijo) -->
+      <section class="bg-ink text-white rounded-2xl p-5 rise flex items-center gap-4">
+        <div class="logo-plate shrink-0"><img src="/assets/images/evertech-logo.png" alt="" class="h-7"></div>
+        <div class="text-sm">
+          <div class="text-[11px] text-gold uppercase tracking-[0.2em]">Emisor</div>
+          <div class="font-semibold">Inversiones BS Spa · <span class="font-mono">RUT 77.337.511-9</span></div>
+          <div class="text-slate-400 text-xs">San Sebastián 2750, Of 603, Las Condes, Santiago.</div>
+        </div>
+      </section>
+
+      <section class="bg-white dark:bg-ink-700 rounded-2xl border border-line dark:border-ink-500/40 shadow-card p-5 rise rise-1">
+        <h2 class="font-display font-bold mb-4 flex items-center gap-2"><span class="w-1.5 h-4 rounded bg-gold"></span>Datos de la Orden</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium mb-1.5">Número OC</label><input id="numeroOC" class="field font-mono" placeholder="022"></div>
+          <div><label class="block text-sm font-medium mb-1.5">Fecha</label><input id="fecha" type="date" class="field"></div>
+          <div class="sm:col-span-2"><label class="block text-sm font-medium mb-1.5">Observaciones</label><input id="observaciones" class="field" placeholder="Notas de despacho, condiciones, etc."></div>
+        </div>
+      </section>
+
+      <section class="bg-white dark:bg-ink-700 rounded-2xl border border-line dark:border-ink-500/40 shadow-card p-5 rise rise-2">
+        <h2 class="font-display font-bold mb-4 flex items-center gap-2"><span class="w-1.5 h-4 rounded bg-gold"></span>Despacho y Contacto</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2"><label class="block text-sm font-medium mb-1.5">Enviar a (dirección de despacho)</label><input id="enviarA" class="field" placeholder="Av. El Rodeo 12.737, depto. 808B, Lo Barnechea"></div>
+          <div><label class="block text-sm font-medium mb-1.5">Contacto</label><input id="contacto" class="field" placeholder="Gabriela Bravo"></div>
+          <div><label class="block text-sm font-medium mb-1.5">Email</label><input id="email" type="email" class="field" placeholder="contacto@evertechsolutions.cl"></div>
+          <div><label class="block text-sm font-medium mb-1.5">Teléfono</label><input id="telefono" class="field font-mono" placeholder="+56 9 ..."></div>
+        </div>
+      </section>
+
+      <section class="bg-white dark:bg-ink-700 rounded-2xl border border-line dark:border-ink-500/40 shadow-card overflow-hidden rise rise-3">
+        <div class="p-5 flex items-center justify-between">
+          <h2 class="font-display font-bold flex items-center gap-2"><span class="w-1.5 h-4 rounded bg-gold"></span>Productos</h2>
+          <button id="addRow" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+            Agregar producto
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left min-w-[820px]">
+            <thead>
+              <tr class="text-[11px] uppercase tracking-wide text-slate-400 bg-cream/80 dark:bg-ink-600/40 border-y border-line dark:border-ink-500/40">
+                <th class="px-3 py-2.5 font-semibold w-20">Cant.</th>
+                <th class="px-3 py-2.5 font-semibold">Descripción</th>
+                <th class="px-3 py-2.5 font-semibold w-28">Marca</th>
+                <th class="px-3 py-2.5 font-semibold w-28">Part Number</th>
+                <th class="px-3 py-2.5 font-semibold w-28">SKU</th>
+                <th class="px-3 py-2.5 font-semibold w-32 text-right">P. Unitario</th>
+                <th class="px-3 py-2.5 font-semibold w-32 text-right">Total línea</th>
+                <th class="px-2 py-2.5 w-10"></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="flex justify-end rise rise-4">
+        <div class="w-full sm:w-80 bg-white dark:bg-ink-700 rounded-2xl border border-line dark:border-ink-500/40 shadow-card overflow-hidden">
+          <div class="p-5 space-y-3">
+            <div class="flex justify-between text-sm"><span class="text-slate-500">Subtotal (neto)</span><span id="subtotal" class="font-mono font-semibold tabular">$0</span></div>
+            <div class="flex justify-between text-sm"><span class="text-slate-500">IVA 19%</span><span id="iva" class="font-mono font-semibold tabular">$0</span></div>
+          </div>
+          <div class="bg-ink text-white px-5 py-4 flex justify-between items-center border-l-4 border-gold">
+            <span class="text-xs uppercase tracking-wide text-gold">Total General</span>
+            <span id="total" class="font-mono text-xl font-bold tabular">$0</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="rowTpl">
+    <tr class="border-b border-line dark:border-ink-500/40">
+      <td class="px-3 py-2"><input name="cantidad" type="number" min="0" step="1" class="field !py-1.5 text-center font-mono" value="1"></td>
+      <td class="px-3 py-2"><input name="descripcion" class="field !py-1.5" placeholder="Descripción del producto"></td>
+      <td class="px-3 py-2"><input name="marca" class="field !py-1.5" placeholder="Marca"></td>
+      <td class="px-3 py-2"><input name="partNumber" class="field !py-1.5 font-mono" placeholder="60095"></td>
+      <td class="px-3 py-2"><input name="sku" class="field !py-1.5 font-mono" placeholder="SKU"></td>
+      <td class="px-3 py-2"><input name="precioUnitario" inputmode="numeric" class="field !py-1.5 text-right font-mono" placeholder="0"></td>
+      <td class="px-3 py-2 text-right"><span data-linetotal class="font-mono text-sm font-semibold tabular">$0</span></td>
+      <td class="px-2 py-2 text-center"><button data-remove class="act act-danger" title="Quitar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14M9 7V5h6v2M6 7l1 13h10l1-13" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+    </tr>
+  </template>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/brand.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/storage.js"></script>
+  <script src="/assets/js/pdf.js"></script>
+  <script src="/assets/js/orden.js"></script>
+  <script>
+    const sb=document.getElementById('sidebar'),ov=document.getElementById('overlay');
+    document.getElementById('menuBtn').addEventListener('click',()=>{sb.classList.remove('-translate-x-full');ov.classList.remove('hidden');});
+    ov.addEventListener('click',()=>{sb.classList.add('-translate-x-full');ov.classList.add('hidden');});
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "oc_demo_022",
+    "numeroOC": "022",
+    "fecha": "2025-12-18",
+    "codigoInterno": "EVT-OC-022-251218",
+    "enviarA": "Av. El Rodeo 12.737, depto. 808B, Lo Barnechea, Santiago.",
+    "contacto": "Gabriela Bravo Segovia",
+    "email": "gabriela.bravo@evertechsolutions.cl",
+    "telefono": "+56 9 9674 9367",
+    "observaciones": "Despacho en horario hábil. Coordinar entrega con el contacto indicado antes del envío.",
+    "productos": [
+      {
+        "cantidad": 1,
+        "descripcion": "Xiaomi Redmi Note 14 Pro 5G EU 8GB RAM 256GB ROM Midnight Black",
+        "marca": "XIAOMI",
+        "partNumber": "60095",
+        "sku": "CE102HOR63",
+        "precioUnitario": 456891
+      }
+    ],
+    "subtotal": 456891,
+    "iva": 86809,
+    "total": 543700,
+    "creadoEn": "2025-12-18T18:26:56.000Z",
+    "actualizadoEn": "2025-12-18T18:26:56.000Z"
+  }
+]

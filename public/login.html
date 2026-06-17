@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es" class="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · Evertech Solutions</title>
+  <link rel="icon" href="/assets/images/evertech-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode:'class', theme:{ extend:{
+      colors:{ ink:{ DEFAULT:'#1a3a5c', 700:'#1e4976', 600:'#2a5a80', 500:'#3a6fa0' },
+        gold:{ DEFAULT:'#5ba3d0', deep:'#1a6fa8', soft:'#d0eaf8' }, line:'#b8d9f0', cream:'#eef6fc', danger:'#B4453A' },
+      fontFamily:{ sans:['Inter','system-ui','sans-serif'], display:['"Plus Jakarta Sans"','Inter','sans-serif'], mono:['"JetBrains Mono"','ui-monospace','monospace'] } } } };
+  </script>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body class="font-sans bg-cream text-ink min-h-screen lg:grid lg:grid-cols-2">
+
+  <aside class="hidden lg:flex flex-col justify-between bg-ink text-white p-12 relative overflow-hidden">
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/20 blur-3xl"></div>
+    <div class="absolute -left-16 bottom-0 w-80 h-80 rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="relative pl-1">
+        <div class="font-display font-bold text-2xl text-white tracking-wide">EVERTECH</div>
+        <div class="font-sans text-[11px] text-gold tracking-widest">SOLUTIONS</div>
+      </div>
+    <div class="relative max-w-md">
+      <div class="font-mono text-xs text-gold mb-4 tracking-[0.3em]">ÓRDENES DE COMPRA</div>
+      <h1 class="font-display text-4xl font-extrabold leading-tight">Cada compra,<br>con precisión.</h1>
+      <p class="text-slate-400 mt-4 leading-relaxed">Crea, edita y exporta órdenes de compra con cálculo de IVA, resumen financiero y PDF corporativo listo para enviar.</p>
+      <div class="mt-8 grid grid-cols-3 gap-3 max-w-sm">
+        <div class="rounded-xl bg-white/5 border border-gold/20 p-3"><div class="font-mono text-lg font-bold tabular text-gold">19%</div><div class="text-[11px] text-slate-400">IVA automático</div></div>
+        <div class="rounded-xl bg-white/5 border border-gold/20 p-3"><div class="font-mono text-lg font-bold tabular text-gold">PDF</div><div class="text-[11px] text-slate-400">con QR</div></div>
+        <div class="rounded-xl bg-white/5 border border-gold/20 p-3"><div class="font-mono text-lg font-bold tabular text-gold">CLP</div><div class="text-[11px] text-slate-400">moneda local</div></div>
+      </div>
+    </div>
+    <div class="relative text-xs text-slate-500">Inversiones BS Spa · RUT 77.337.511-9 · Santiago, Chile</div>
+  </aside>
+
+  <main class="flex items-center justify-center p-6 min-h-screen lg:min-h-0">
+    <div id="loginForm" class="w-full max-w-sm rise">
+      <div class="lg:hidden mb-8 pl-1">
+        <div class="font-display font-bold text-2xl text-ink tracking-wide">EVERTECH</div>
+        <div class="font-sans text-[11px] text-gold-deep tracking-widest">SOLUTIONS</div>
+      </div>
+      <h2 class="font-display text-2xl font-bold">Inicia sesión</h2>
+      <p class="text-sm text-slate-500 mt-1 mb-7">Accede al panel de órdenes de compra.</p>
+
+      <label class="block text-sm font-medium mb-1.5">Usuario</label>
+      <input id="user" class="field mb-4" autocomplete="username" placeholder="admin" autofocus>
+      <label class="block text-sm font-medium mb-1.5">Contraseña</label>
+      <input id="pass" type="password" class="field" autocomplete="current-password" placeholder="••••••••">
+      <p id="loginError" class="hidden text-sm text-danger mt-3">Usuario o contraseña incorrectos.</p>
+      <button id="loginBtn" class="btn btn-primary w-full justify-center mt-6">Entrar</button>
+
+    </div>
+  </main>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/login.js"></script>
+</body>
+</html>

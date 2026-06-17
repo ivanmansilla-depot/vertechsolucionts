@@ -1,0 +1,17 @@
+{
+  "name": "parts-connection-oc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini ERP de Órdenes de Compra — HTML5 + Tailwind + Vanilla JS + Node",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node server/server.js",
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}

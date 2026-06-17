@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es" class="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evertech Solutions · Órdenes de Compra</title>
+  <link rel="icon" href="/assets/images/evertech-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode:'class', theme:{ extend:{
+      colors:{ ink:{ DEFAULT:'#23272F', 700:'#2E343F', 600:'#3A414E', 500:'#4A5260' },
+        gold:{ DEFAULT:'#C2A878', deep:'#9A7B46', soft:'#F3ECDD' }, line:'#E7E2D8', cream:'#FAF8F4', danger:'#B4453A' },
+      fontFamily:{ sans:['Inter','system-ui','sans-serif'], display:['"Plus Jakarta Sans"','Inter','sans-serif'], mono:['"JetBrains Mono"','ui-monospace','monospace'] } } } };
+  </script>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body class="font-sans bg-ink text-white grid place-items-center min-h-screen">
+  <div class="text-center rise">
+    <div class="logo-plate mx-auto mb-5"><img src="/assets/images/evertech-logo.png" alt="Evertech Solutions" class="h-9"></div>
+    <div class="text-sm text-gold tracking-[0.25em] uppercase">Órdenes de Compra</div>
+    <div class="mt-6 w-6 h-6 border-2 border-white/15 border-t-gold rounded-full animate-spin mx-auto"></div>
+  </div>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script>setTimeout(() => window.location.replace(PC.auth.session() ? '/dashboard' : '/login'), 450);</script>
+</body>
+</html>
